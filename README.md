@@ -2,14 +2,14 @@
 
 <sub>SiliconPilot compiled classifier weights · [Figure source and terms](assets/profile-v4/PROVENANCE.md)</sub>
 
-I study electrical engineering and physics at Virginia Tech. I build tools for models, circuits and scientific computing.
+I study electrical engineering and physics at Virginia Tech. I build tools for circuits, sensing and scientific computing, and publish open research in mathematics and physics.
 
-**[Portfolio](https://nazeeh111.github.io/) · [Research](https://nazeeh111.github.io/research/) · [Engineering tour](START_HERE.md)**
+**[Research papers](https://nazeeh111.github.io/) · [Engineering tour](START_HERE.md)**
 
 <a id="find-your-field"></a>
 ## Selected work
 
-### [PhotonSmith](https://nazeeh111.github.io/work/photonsmith/)
+### [PhotonSmith](https://github.com/nazeeh111/PhotonSmith)
 
 Design periodic photonic gratings and inspect the Maxwell field, spectrum and numerical cross-checks.
 
@@ -22,25 +22,25 @@ Design periodic photonic gratings and inspect the Maxwell field, spectrum and nu
 
 Stored Maxwell simulation, not a fabricated-device measurement. [Figure source and terms](assets/profile-v3/PROVENANCE.md).
 
-### [SiliconPilot](https://nazeeh111.github.io/work/siliconpilot/)
+### [SiliconPilot](https://nazeeh111.github.io/SILICONPILOT/)
 
 Compile a small neural classifier into fixed-point Verilog. Compare LUT counts and simulated latency across recorded FPGA designs.
 
 [Source](https://github.com/nazeeh111/SILICONPILOT) · [Recorded circuits](https://nazeeh111.github.io/SILICONPILOT/)
 
-### [MaterialMind](https://nazeeh111.github.io/work/materialmind/)
+### [MaterialMind](https://github.com/nazeeh111/MaterialMind)
 
 Compare crystal-stability predictions with archived DFT. In the recorded PaMnF6 query, the reference falls outside the stated prediction interval.
 
 [Source](https://github.com/nazeeh111/MaterialMind) · [Worked crystal example](https://github.com/nazeeh111/MaterialMind/blob/c879afa4b616649cac73ef46b010f24e12ed3544/docs/presentation/README.md)
 
-### [MorphProof](https://nazeeh111.github.io/work/morphproof/)
+### [MorphProof](https://github.com/nazeeh111/MorphProof)
 
 Translate supported numerical Python to Rust. In the worked case, a one-element input exposes a deliberately omitted loop.
 
 [Compiler and Studio](https://github.com/nazeeh111/MorphProof)
 
-### [LadderProof](https://nazeeh111.github.io/work/ladderproof/)
+### [LadderProof](https://github.com/nazeeh111/LadderProof)
 
 Find where an ideal resistor-ladder DAC can step backward. Independently verify which resistor tolerances prevent it in the circuit model.
 
@@ -81,7 +81,7 @@ Find where an ideal resistor-ladder DAC can step backward. Independently verify 
 [LadderProof](https://github.com/nazeeh111/LadderProof): exact tolerance bounds for ideal resistor-ladder DACs.
 
 **Tools for doing the work**  
-[nstack](https://github.com/nazeeh111/nstack): reviewed specialist tools in a native Mac coding setup.
+[Stack-Plus](https://github.com/nazeeh111/Stack-Plus): reviewed specialist tools in a native Mac coding setup.
 
 
 ## The union that lost a solid
