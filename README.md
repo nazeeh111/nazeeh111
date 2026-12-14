@@ -36,7 +36,7 @@ Compare crystal-stability predictions with archived DFT. In the recorded PaMnF6 
 
 ### [MorphProof](https://github.com/nazeeh111/MorphProof)
 
-Translate supported numerical Python to Rust. In the worked case, a one-element input exposes a deliberately omitted loop.
+Translate supported numerical Python to Rust. On the input `[1.0]`, a Rust loop that deliberately skips its first item returns 0.0 while Python returns 1.0.
 
 [Compiler and Studio](https://github.com/nazeeh111/MorphProof)
 
@@ -86,6 +86,17 @@ The figure shows the original 132-triangle case. [Figure source and fixture cred
 <details>
 <summary>Profile source and checks</summary>
 
-Run `python3 scripts/check_profile.py` from any working directory, using the script's full path when outside this checkout. It checks local inline Markdown and HTML references, directory navigation and duplicate project destinations, the current image-to-provenance map in `profile-assets.json`, SVG descriptions and fixed-revision GitHub source-link syntax. Inline links support simple labels, balanced or angle-bracketed destinations and quoted or parenthesized titles. Reference-style links, autolinks and Markdown code-block interpretation are outside this small lint rule. It runs offline without dependencies and does not verify remote availability, rendered appearance or the scientific claims. Keep each directory row linked to a specific README heading. Update the map and the credited provenance note together when replacing a current image. Historical artwork stays in `assets/`.
+From this checkout, run `python3 scripts/check_profile.py` offline. It checks local links, directory navigation, duplicate destinations, SVG descriptions, the image credits in `profile-assets.json` and the revision format of source links. Use the full script path from another directory. Inline Markdown links can use simple labels, balanced or angle-bracketed destinations and titles. Reference links, autolinks and code-block interpretation are outside the check.
+
+When a project changes its README, verify the [directory](PROJECTS.md) link against the section GitHub actually renders. With [GitHub CLI](https://cli.github.com/manual/gh_api) signed in, run either command.
+
+```sh
+python3 scripts/check_profile.py --headings ProofSpeed
+python3 scripts/check_profile.py --headings
+```
+
+The first checks one repository by name. The second reads each project's [preferred README](https://docs.github.com/en/rest/repos/contents#get-a-repository-readme) in turn. Exit 1 means a profile or link check failed. Exit 2 means the requested check could not finish. If a heading changed, copy its [section link](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#section-links) into the directory and try the task described there. A working link alone cannot confirm the example or its claims.
+
+When replacing an image, update the map and credited provenance note together. Historical artwork stays in `assets/`.
 
 </details>
