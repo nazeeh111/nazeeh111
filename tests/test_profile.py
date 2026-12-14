@@ -1,6 +1,8 @@
 """Broken-profile controls against a fresh copy of the real profile."""
 
+from contextlib import redirect_stderr, redirect_stdout
 import hashlib
+import io
 import importlib.util
 import json
 from pathlib import Path
@@ -9,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('profile_check', ROOT / 'scripts/check_profile.py')
@@ -41,6 +44,47 @@ class ProfileTests(unittest.TestCase):
     def test_directory_requires_reachable_sections(self):
         self.replace('PROJECTS.md', '#geometry-and-making', '#missing')
         self.refused('directory navigation')
+
+    def heading_check(self, response, *args):
+        out, err = io.StringIO(), io.StringIO()
+        with patch.object(subprocess, 'run', side_effect=response) as run:
+            with redirect_stdout(out), redirect_stderr(err):
+                code = checker.main(['--root', str(self.root), *args])
+        return code, out.getvalue(), err.getvalue(), run
+
+    def test_live_lookup_is_explicit_and_only_uses_checked_entries(self):
+        for args, expected in [((), 0), (('--headings', 'missing'), 2)]:
+            code, _, _, run = self.heading_check([], *args)
+            self.assertEqual(code, expected)
+            run.assert_not_called()
+        self.replace('PROJECTS.md', '/nazeeh111/Muster#', '/another/Muster#')
+        code, _, _, run = self.heading_check([], '--headings')
+        self.assertEqual(code, 1)
+        run.assert_not_called()
+
+    def test_project_lookup_requires_a_rendered_heading(self):
+        anchor = '<a id="user-content-{}" class="anchor" href="#{}"></a>'
+        entries = checker.check_directory((self.root / 'PROJECTS.md').read_text())
+        repo, slug = entries['muster']
+        def read(html):
+            return self.heading_check([subprocess.CompletedProcess([], 0, stdout=html)],
+                                      '--headings', 'mUsTer')
+        code, out, _, run = read(anchor.format(slug, slug))
+        self.assertEqual(code, 0)
+        self.assertIn('1/1', out)
+        self.assertEqual(run.call_args.args[0][-1], f'repos/nazeeh111/{repo}/readme')
+        code, _, err, _ = read(anchor.format('new', 'new') + f'<a href="#{slug}">Old link</a>')
+        self.assertEqual(code, 1)
+        self.assertIn(f'{repo}#{slug}', err)
+        self.assertEqual(read('<p>No permalinks</p>')[0], 2)
+
+    def test_unavailable_github_stops_without_reporting_link_drift(self):
+        for reason in [FileNotFoundError(), subprocess.CalledProcessError(1, 'gh'),
+                       subprocess.TimeoutExpired('gh', 30)]:
+            code, _, err, run = self.heading_check(reason, '--headings')
+            self.assertEqual(code, 2)
+            self.assertIn('unchecked', err)
+            run.assert_called_once()
 
     def test_directory_checks_project_origin(self):
         self.replace('PROJECTS.md', '/nazeeh111/Muster#', '/another/Muster#')

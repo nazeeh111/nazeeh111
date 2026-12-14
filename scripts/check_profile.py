@@ -1,7 +1,6 @@
-"""Offline integrity for this profile's inline Markdown and HTML references.
+"""Check this profile's inline Markdown and HTML references.
 
-Checks local structure, not remote availability, scientific claims or rendering.
-No third-party packages or network requests. Run from any working directory.
+Offline by default. Use --headings to verify project links on GitHub.
 """
 
 import argparse
@@ -10,6 +9,7 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
@@ -24,9 +24,14 @@ class References(HTMLParser):
         super().__init__()
         self.items = []
         self.errors = []
+        self.headings = set()
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == 'a' and 'anchor' in (attrs.get('class') or '').split():
+            target = attrs.get('href') or ''
+            if target.startswith('#') and attrs.get('id') in (target[1:], 'user-content-' + target[1:]):
+                self.headings.add(target[1:])
         if tag == 'img' and not attrs.get('alt', '').strip():
             self.errors.append('HTML image needs nonempty alt text')
         for key in ('href', 'src'):
@@ -157,24 +162,58 @@ def check_directory(text):
     sections = [title.lower().replace(' ', '-') for title in headings]
     if not sections or len(set(sections)) != len(sections):
         raise ValueError('directory headings must be distinct')
-    destinations = set()
+    destinations = {}
     for line in text.splitlines():
         if not line.startswith('- '):
             continue
         match = re.fullmatch(
             r'- \[[^]]+\]\(https://github\.com/nazeeh111/([A-Za-z0-9_.-]+)'
-            r'#[A-Za-z0-9_-]+\) — .+', line)
-        if not match:
+            r'#([A-Za-z0-9_-]+)\) — .+', line)
+        if not match or match[1] in ('.', '..'):
             raise ValueError('expected a project, example link and task on each directory row')
         repo = match[1].lower()
         if repo in destinations:
             raise ValueError('duplicate project destination: ' + repo)
-        destinations.add(repo)
+        destinations[repo] = match.groups()
     if not destinations:
         raise ValueError('empty directory')
     jumps = [url[1:] for url, _ in inline_references(text) if url.startswith('#')]
     if jumps != sections[1:] + sections[:1]:
         raise ValueError('directory navigation does not match its headings')
+    return destinations
+
+
+def check_headings(root, selection):
+    """Compare to GitHub's actual permalinks. A missing response is inconclusive."""
+    entries = check_directory((root / 'PROJECTS.md').read_text(encoding='utf-8'))
+    if selection != '*':
+        if selection.lower() not in entries:
+            print(f'Unknown repository {selection!r}. Use the name from the project URL.', file=sys.stderr)
+            return 2
+        entries = {selection.lower(): entries[selection.lower()]}
+    missing = 0
+    if len(entries) > 1:
+        print(f'Checking {len(entries)} preferred READMEs one at a time…', flush=True)
+    for repo, heading in entries.values():
+        try:
+            result = subprocess.run(
+                ['gh', 'api', '--hostname', 'github.com', '-H', 'Accept: application/vnd.github.html+json',
+                 f'repos/nazeeh111/{repo}/readme'],
+                check=True, stdout=subprocess.PIPE, encoding='utf-8', timeout=30)
+        except (OSError, subprocess.SubprocessError, UnicodeError) as exc:
+            print(f'{repo} unchecked. Check GitHub CLI access and retry. {exc}', file=sys.stderr)
+            return 2
+        doc = References()
+        doc.feed(result.stdout)
+        doc.close()
+        if not doc.headings:
+            print(f'{repo} unchecked. No GitHub heading permalinks in the response.', file=sys.stderr)
+            return 2
+        if heading not in doc.headings:
+            missing += 1
+            print(f'PROJECTS.md links to missing heading {repo}#{heading}', file=sys.stderr)
+    print(f'{len(entries) - missing}/{len(entries)} directory headings found on GitHub.')
+    return int(bool(missing))
 
 
 def check(root=ROOT):
@@ -245,15 +284,19 @@ def check(root=ROOT):
     return errors
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=ROOT, help='profile checkout to check')
-    args = parser.parse_args()
+    parser.add_argument('--headings', nargs='?', const='*', metavar='REPO',
+                        help='also check rendered README headings using gh, for one repository or all')
+    args = parser.parse_args(argv)
     errors = check(args.root)
     for error in errors:
         print(error, file=sys.stderr)
     if not errors:
         print('Profile integrity passed (offline structure and source-link syntax only).')
+        if args.headings is not None:
+            return check_headings(args.root, args.headings)
     return int(bool(errors))
 
 

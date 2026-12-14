@@ -15,14 +15,14 @@ Choose a task to open the relevant example or instructions in its repository. Fo
 ## Signals and measurements
 
 - [SoundMap](https://github.com/nazeeh111/SoundMap#first-map-without-devices) — Compare two synthetic tones on a microphone-array grid and inspect shared frequency bins.
-- [ChirpMotion](https://github.com/nazeeh111/ChirpMotion#native-analysis-no-matlab-required) — Find the beat in a recorded sweep and see why the C engine withheld an estimate.
+- [ChirpMotion](https://github.com/nazeeh111/ChirpMotion#why-was-a-path-withheld) — Inspect a recorded sweep and see why the analyzer withheld a path estimate.
 - [EchoSight](https://github.com/nazeeh111/EchoSight#choose-a-route) — Explore a reconstruction from published ultrasound measurements.
 - [VibeScope](https://github.com/nazeeh111/VibeScope#one-recording-two-display-gains) — Compare original and amplified motion against a stationary video reference.
-- [InstrumentZero](https://github.com/nazeeh111/InstrumentZero#from-an-ordinary-question-to-a-measurement) — Estimate a simulated vibration’s frequency and decay from its ringdown.
+- [InstrumentZero](https://github.com/nazeeh111/InstrumentZero#instrumentzero-edge--v030-simulation-studio) — Estimate a simulated vibration’s frequency and decay from its ringdown.
 - [PhaseGlass RF](https://github.com/nazeeh111/Caustryn#fit-here-predict-there) — Fit a simulated radio-location model and inspect predictions on held-out positions.
 - [Etherglass](https://github.com/nazeeh111/ETHERGLASS#run-it-on-a-cpu) — Separate interference in a recording and inspect the residual.
-- [StemScene](https://github.com/nazeeh111/StemScene#try-saved-editing-without-model-setup) — Edit estimated sound layers and export a mix without changing the original.
-- [Reticle](https://github.com/nazeeh111/Reticle#reproduce-the-shown-report) — Find a TIFF export that kept its pixels but changed the calibration.
+- [StemScene](https://github.com/nazeeh111/StemScene#try-saved-editing-without-model-setup) — Edit a saved sound layer and export a mix while keeping the original recording.
+- [Reticle](https://github.com/nazeeh111/Reticle#run) — Compare two TIFF files with identical samples and spot the change in Z spacing.
 - [Second Lab](https://github.com/nazeeh111/Second-Lab#score-a-frozen-forecast) — Score a frozen prediction for a modular acoustic resonator.
 
 ## Circuits and devices
@@ -37,9 +37,9 @@ Choose a task to open the relevant example or instructions in its repository. Fo
 
 ## Geometry and making
 
-- [SolidFrame](https://github.com/nazeeh111/SolidFrame#design-a-drilled-part) — Sketch a constrained part, drill it and export a solid.
-- [Solidrift](https://github.com/nazeeh111/Solidrift#try-the-case) — Trace a Blender union failure from 132 triangles to a 12-triangle witness.
-- [Polyweft](https://github.com/nazeeh111/Polyweft#run-the-native-workflow) — Merge two prepared mesh edits and inspect the crossing introduced by their combination.
+- [SolidFrame](https://github.com/nazeeh111/SolidFrame#design-a-drilled-part) — Size a bracket, place its hole grids and revise the saved part.
+- [Solidrift](https://github.com/nazeeh111/Solidrift#a-failure-a-maintainer-can-carry) — Trace a recorded Blender union failure from 132 triangles to a 12-triangle witness.
+- [Polyweft](https://github.com/nazeeh111/Polyweft#check-the-revision-without-blender) — Compare two saved mesh merges and inspect the 20 crossings removed by one revision.
 - [ObjectDNA](https://github.com/nazeeh111/ObjectDNA#objectdna) — Fit an editable CAD model to a prealigned scan of a supported part.
 - [Sweepforge](https://github.com/nazeeh111/Sweepforge#try-it) — Check a one-motor linkage for interference between sampled frames.
 - [Camwright](https://github.com/nazeeh111/Camwright#run-locally) — Check the geometry of a roller cam before exporting its profile.
@@ -51,13 +51,13 @@ Choose a task to open the relevant example or instructions in its repository. Fo
 ## Scientific computing
 
 - [SolveTide](https://github.com/nazeeh111/SolveTide#use-the-runtime) — Solve a heat or elasticity problem and inspect its design gradients.
-- [MaterialMind](https://github.com/nazeeh111/MaterialMind#inside-the-local-workbench) — See why a crystal’s computed stability can fall outside a model’s prediction interval.
+- [MaterialMind](https://github.com/nazeeh111/MaterialMind#materialmind) — See how a crystal’s energy missed its prediction interval while its stability classification held.
 - [FluxAtlas](https://github.com/nazeeh111/FLUXATLAS#explore-without-a-solver) — Compare learned fields against saved particle-transport simulations.
 - [Certloom](https://github.com/nazeeh111/Certloom#verify-the-artifact-then-interpret-the-result) — Check an error bound against the stored linear system.
 - [RoundProof](https://github.com/nazeeh111/RoundProof#replay-from-a-clean-checkout) — Replay a binary32 rounding check against compiled AArch64 instructions.
 - [KernelDarwin](https://github.com/nazeeh111/KERNELDARWIN#one-investigation-all-the-evidence) — Compare paired CPU timings and check whether a kernel change helped.
 - [CausalOS](https://github.com/nazeeh111/CausalOS#a-complete-evidence-workflow) — Choose a simulated experiment that distinguishes competing causal explanations.
-- [Blind Intervals](https://github.com/nazeeh111/Blind-Intervals#reconstruct-the-extremal-histories) — Reconstruct limiting methane histories consistent with sparse measurements.
+- [Blind Intervals](https://github.com/nazeeh111/Blind-Intervals#check-and-reconstruct-the-extremal-histories) — Reconstruct the smallest and largest methane releases consistent with sparse observations and stated limits.
 - [Coded Fleet](https://github.com/nazeeh111/Coded-Fleet#replay-a-corrupted-timing) — Separate route effects, robot delays and corrupted timings in a fleet replay.
 - [Second Shadow](https://github.com/nazeeh111/Second-Shadow#check-the-result) — Check which asteroid moons a null occultation result could exclude.
 
@@ -66,10 +66,10 @@ Choose a task to open the relevant example or instructions in its repository. Fo
 - [Open Mathematics](https://github.com/nazeeh111/open-mathematics#results) — Follow a problem statement to its construction, proof or certificate.
 - [Open Physics](https://github.com/nazeeh111/open-physics#what-is-here) — Inspect the assumptions, calculations and limitations of a physics result.
 - [Neutrino positive-moment bounds](https://github.com/nazeeh111/neutrino-positive-moments#try-an-exact-bound) — Verify a frequency bound in a restricted neutrino model with exact arithmetic.
-- [The Missing Two](https://github.com/nazeeh111/The-Missing-Two#check-the-files) — Check whether additional points preserve a spherical code’s minimum separation.
+- [The Missing Two](https://github.com/nazeeh111/The-Missing-Two#which-submitted-rows-can-stay-at-37) — Check exactly how many given directions can remain at the 78-point separation.
 - [Galactic Drift](https://github.com/nazeeh111/Galactic-Drift#verify-from-a-clean-checkout) — Reproduce an acceleration analysis with shared timing controls for eclipsing binaries.
 - [ProofRipple](https://github.com/nazeeh111/ProofRipple#try-one-small-fresh-proof) — Check a Lean theorem and see which later arguments it enables.
-- [ProofSpeed](https://github.com/nazeeh111/ProofSpeed#see-where-checking-time-goes) — Profile the cost of checking a proof before replacing its body.
+- [ProofSpeed](https://github.com/nazeeh111/ProofSpeed#find-the-proof-that-changed) — Compare a Lean proof and its generated helper to locate the reduction in checking work.
 - [Syllune](https://github.com/nazeeh111/Syllune#start-in-seconds) — Write a calculation by hand and review the steps the notebook can check.
 
 ## Quantum computing
@@ -92,21 +92,21 @@ Choose a task to open the relevant example or instructions in its repository. Fo
 
 ## Code and tools
 
-- [MorphProof](https://github.com/nazeeh111/MorphProof#a-small-complete-workflow) — Reduce a Python-to-Rust mismatch to a one-element input.
-- [Faultsplice](https://github.com/nazeeh111/Aetiory#carry-a-readable-investigation) — Change one return value in a failing run and compare it with an unchanged replay.
+- [MorphProof](https://github.com/nazeeh111/MorphProof#replay-a-repair) — Replay a proposed numerical repair against all 398 saved comparisons.
+- [Faultsplice](https://github.com/nazeeh111/Aetiory#carry-a-readable-investigation) — Inspect two recorded changes to a Python return value and see which one preserved all nine records.
 - [Forkwake](https://github.com/nazeeh111/Forkwake#run-it) — Reopen a JavaScript or WebAssembly decision and follow a different outcome.
-- [Capsulith](https://github.com/nazeeh111/Capsulith#try-it) — Decode an image with preserved ARM64 code and inspect the resulting pixels.
+- [Capsulith](https://github.com/nazeeh111/Capsulith#capsulith) — Compare the returned artwork with the original PNG, pixel by pixel.
 - [Rewynth](https://github.com/nazeeh111/Rewynth#compare-a-stateful-edit) — Compare two modeled calls where matching return values conceal different memory states.
 - [Graftline](https://github.com/nazeeh111/graftline#run-verify-extract) — Run a prepared native feature with an explicit calling contract.
 - [Reclay](https://github.com/nazeeh111/Reclay#run-it-in-your-browser) — Infer a binary format from examples and build a standalone editor.
 - [ToolScope](https://github.com/nazeeh111/ToolScope#check-the-saved-contracts-with-the-cli) — Compare two saved MCP tool definitions and find which call changed.
-- [PolicyDelta](https://github.com/nazeeh111/PolicyDelta#try-the-example) — Replay the same example requests against two OpenBao policies.
-- [ReplaySmith](https://github.com/nazeeh111/ReplaySmith#replay-the-receipt-case) — Check the outcome of a recorded browser task and see when a replay abstains.
+- [PolicyDelta](https://github.com/nazeeh111/PolicyDelta#policydelta) — See why the same four recorded changes still need review after expectations match.
+- [ReplaySmith](https://github.com/nazeeh111/ReplaySmith#read-the-stored-reports) — Compare two saved reports and see why only one includes the final check.
 
 ## Agents and experiments
 
 - [Stack+](https://github.com/nazeeh111/Stack-Plus#try-it-without-installing) — Try a specialist method and inspect the evidence it requires before installation.
-- [Automation Hub](https://github.com/nazeeh111/automation-hub#open-on-your-mac) — Test a local n8n workflow with sample data and inspect its run receipt.
+- [Automation Hub](https://github.com/nazeeh111/automation-hub#compare-two-saved-runs-offline) — Compare two saved runs to find out why one released a CSV and the next held the batch.
 - [Reflow](https://github.com/nazeeh111/Reflow#check-fit-offline) — Estimate the memory needed for a local coding model before downloading it.
 - [X Factor](https://github.com/nazeeh111/X-Factor#start-in-your-project) — Start a reproducible investigation with a research question and a checkable outcome.
 - [SkillFoundry](https://github.com/nazeeh111/SkillFoundry#replay-a-failure-in-one-command) — Replay a failed task and test a proposed repair on unfamiliar examples.
@@ -118,8 +118,8 @@ Choose a task to open the relevant example or instructions in its repository. Fo
 
 - [Muster](https://github.com/nazeeh111/Muster#try-it-locally) — Compare ways to fill an uncovered volunteer shift while keeping commitments locked.
 - [Cascade](https://github.com/nazeeh111/cascade#follow-one-cutoff) — Reconstruct a flight disruption and distinguish the forecast from hindsight.
-- [Chronal](https://github.com/nazeeh111/chronal#try-the-complete-workflow) — Replay a simulated trading strategy in time order with training data kept separate.
-- [QueueCraft](https://github.com/nazeeh111/QueueCraft#check-the-native-engine-first) — Trace a simulated order from its book observation to the resulting balance.
+- [Chronal](https://github.com/nazeeh111/chronal#try-the-complete-workflow) — Select a strategy on development data and replay the frozen choice on a separate holdout.
+- [QueueCraft](https://github.com/nazeeh111/QueueCraft#compare-the-two-saved-runs) — Compare saved fills and see when a lower cost comes from completing fewer lots.
 - [TAILSENTRY](https://github.com/nazeeh111/TAILSENTRY#one-bound-and-one-failed-comparison) — Inspect a rare-loss bound alongside a recorded negative result.
 
 ## Desktop and media
