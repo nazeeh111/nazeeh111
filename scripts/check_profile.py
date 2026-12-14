@@ -151,12 +151,38 @@ def check_svg(path):
         raise ValueError('SVG label references a missing id')
 
 
+def check_directory(text):
+    """The directory uses simple headings and one owned repository per bullet."""
+    headings = re.findall(r'^#{1,2} ([A-Za-z ]+)$', text, re.MULTILINE)
+    sections = [title.lower().replace(' ', '-') for title in headings]
+    if not sections or len(set(sections)) != len(sections):
+        raise ValueError('directory headings must be distinct')
+    destinations = set()
+    for line in text.splitlines():
+        if not line.startswith('- '):
+            continue
+        match = re.fullmatch(
+            r'- \[[^]]+\]\(https://github\.com/nazeeh111/([A-Za-z0-9_.-]+)'
+            r'#[A-Za-z0-9_-]+\) — .+', line)
+        if not match:
+            raise ValueError('expected a project, example link and task on each directory row')
+        repo = match[1].lower()
+        if repo in destinations:
+            raise ValueError('duplicate project destination: ' + repo)
+        destinations.add(repo)
+    if not destinations:
+        raise ValueError('empty directory')
+    jumps = [url[1:] for url, _ in inline_references(text) if url.startswith('#')]
+    if jumps != sections[1:] + sections[:1]:
+        raise ValueError('directory navigation does not match its headings')
+
+
 def check(root=ROOT):
     root = root.resolve()
     errors = []
     images = set()
     visited = set()
-    pending = [root / 'README.md', root / 'START_HERE.md']
+    pending = [root / 'README.md', root / 'START_HERE.md', root / 'PROJECTS.md']
     try:
         mapping = json.loads((root / 'profile-assets.json').read_text(encoding='utf-8'))
         if set(mapping) != {'version', 'images'} or type(mapping['version']) is not int or mapping['version'] != 1:
@@ -187,7 +213,10 @@ def check(root=ROOT):
             continue
         visited.add(document)
         try:
-            refs, markup_errors = references(document.read_text(encoding='utf-8'))
+            text = document.read_text(encoding='utf-8')
+            if document.name == 'PROJECTS.md':
+                check_directory(text)
+            refs, markup_errors = references(text)
             errors.extend(f'{document.relative_to(root)}: {e}' for e in markup_errors)
             for url, image in refs:
                 parsed = urlsplit(url)

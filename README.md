@@ -4,7 +4,7 @@
 
 I study electrical engineering and physics at Virginia Tech. I build tools for circuits, sensing and scientific computing, and publish open research in mathematics and physics.
 
-**[Research papers](https://nazeeh111.github.io/) · [Engineering tour](START_HERE.md)**
+**[Project directory](PROJECTS.md) · [Engineering tour](START_HERE.md) · [Research papers](https://nazeeh111.github.io/)**
 
 <a id="find-your-field"></a>
 ## Selected work
@@ -44,14 +44,14 @@ Translate supported numerical Python to Rust. In the worked case, a one-element 
 
 Find where an ideal resistor-ladder DAC can step backward. Independently verify which resistor tolerances prevent it in the circuit model.
 
-[Circuit workbench and source](https://github.com/nazeeh111/LadderProof)
+[Six-bit tolerance search](https://github.com/nazeeh111/LadderProof#run-the-six-bit-search) · [Circuit model](https://github.com/nazeeh111/LadderProof/blob/4aa022d16fed4df1fd245b6823ad58de5b9ae20f/docs/model.md)
 
 <a id="research-you-can-inspect"></a>
 ## Research
 
 [Two-copy quantum measurements](https://nazeeh111.github.io/research/phaseglass-quantum/): an exact result for a specified state family, plus separate finite-shot simulations.
 
-[More research](https://nazeeh111.github.io/research/) in physical models, numerical methods and learning systems, with methods, sources and limits.
+[Search the paper index](https://nazeeh111.github.io/research/) by subject or result. Each entry links to its manuscript and supporting work.
 
 <a id="contributions-accepted-upstream"></a>
 ## Upstream contributions
@@ -63,26 +63,7 @@ Find where an ideal resistor-ladder DAC can step backward. Independently verify 
 [Look closer at the engineering](START_HERE.md) for fixed-revision source links, reproduction paths and the boundaries of each result.
 
 <details>
-<summary>More fields and the earlier geometry case</summary>
-
-**Geometry you can work with**  
-[SolidFrame](https://github.com/nazeeh111/SolidFrame): browser CAD built on Chili3D, with editable mechanical parts and STEP/STL export. [Open CAD](https://nazeeh111.github.io/SolidFrame/).
-
-**Physics made inspectable**  
-[EchoSight](https://github.com/nazeeh111/EchoSight): an attributed reconstruction from published ultrasound measurements. [Explore the measured case](https://nazeeh111.github.io/EchoSight/). [QLOOM](https://github.com/nazeeh111/QLOOM): quantum circuit compilation with independent numerical checks.
-
-**Systems with state that matters**  
-[Capsulith](https://github.com/nazeeh111/Capsulith): prepared ARM64 image code with preserved pixel allocation. [Run the workbench](https://nazeeh111.github.io/Capsulith/studio/image.html). [Rewynth](https://github.com/nazeeh111/Rewynth): the memory changes a return value can miss.
-
-**Machine learning and evaluation**\
-[MaterialMind](https://github.com/nazeeh111/MaterialMind): crystal-stability models, active-learning decisions and native sessions with explicit uncertainty checks. [QubitGuard](https://github.com/nazeeh111/QubitGuard): compare learned and matching decoders through saved correction outcomes.
-
-**Circuits with exact bounds**\
-[LadderProof](https://github.com/nazeeh111/LadderProof): exact tolerance bounds for ideal resistor-ladder DACs.
-
-**Tools for doing the work**  
-[Stack-Plus](https://github.com/nazeeh111/Stack-Plus): reviewed specialist tools in a native Mac coding setup.
-
+<summary>How a Blender failure shrank from 132 triangles to 12</summary>
 
 ## The union that lost a solid
 
@@ -97,7 +78,7 @@ Find where an ideal resistor-ladder DAC can step backward. Independently verify 
 
 [Follow the reduction](https://nazeeh111.github.io/Solidrift/) | [Inspect the code and evidence](https://github.com/nazeeh111/Solidrift)
 
-The figure shows the original 132-triangle case, not the reduced witness. [Figure source and fixture credits](assets/solidrift-comparison-provenance.md).
+The figure shows the original 132-triangle case. [Figure source and fixture credits](assets/solidrift-comparison-provenance.md).
 
 
 </details>
@@ -105,6 +86,6 @@ The figure shows the original 132-triangle case, not the reduced witness. [Figur
 <details>
 <summary>Profile source and checks</summary>
 
-Run `python3 scripts/check_profile.py` from any working directory, using the script's full path when outside this checkout. It checks local inline Markdown and HTML references, the current image-to-provenance map in `profile-assets.json`, SVG descriptions and fixed-revision GitHub source-link syntax. Inline links support simple labels, balanced or angle-bracketed destinations and quoted or parenthesized titles. Reference-style links, autolinks and Markdown code-block interpretation are outside this small lint rule. It runs offline without dependencies and does not verify remote availability, rendered appearance or the scientific claims. Update the map and the credited provenance note together when replacing a current image. Historical artwork stays in `assets/`.
+Run `python3 scripts/check_profile.py` from any working directory, using the script's full path when outside this checkout. It checks local inline Markdown and HTML references, directory navigation and duplicate project destinations, the current image-to-provenance map in `profile-assets.json`, SVG descriptions and fixed-revision GitHub source-link syntax. Inline links support simple labels, balanced or angle-bracketed destinations and quoted or parenthesized titles. Reference-style links, autolinks and Markdown code-block interpretation are outside this small lint rule. It runs offline without dependencies and does not verify remote availability, rendered appearance or the scientific claims. Keep each directory row linked to a specific README heading. Update the map and the credited provenance note together when replacing a current image. Historical artwork stays in `assets/`.
 
 </details>
