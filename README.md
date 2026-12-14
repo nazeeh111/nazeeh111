@@ -36,7 +36,7 @@ Compare crystal-stability predictions with archived DFT. In the recorded PaMnF6 
 
 ### [MorphProof](https://github.com/nazeeh111/MorphProof)
 
-Translate supported numerical Python to Rust. In the worked case, a one-element input exposes a deliberately omitted loop.
+Translate supported numerical Python to Rust. On the input `[1.0]`, a Rust loop that deliberately skips its first item returns 0.0 while Python returns 1.0.
 
 [Compiler and Studio](https://github.com/nazeeh111/MorphProof)
 

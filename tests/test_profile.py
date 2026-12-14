@@ -81,14 +81,16 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(read('<p>No permalinks</p>')[0], 2)
 
     def test_list_edits_cannot_hide_destinations(self):
+        path = self.root / 'PROJECTS.md'
+        original = path.read_text()
+        self.assertIn('- [SoundMap]', original)
         for other in (' - ', '* ', '+ ', '1. ', '2) ', '-\t', ''):
             with self.subTest(marker=other):
-                self.replace('PROJECTS.md', '- [SoundMap]', other + '[SoundMap]')
+                path.write_text(original.replace('- [SoundMap]', other + '[SoundMap]'))
                 code, _, err, run = self.heading_check([], '--headings')
                 self.assertEqual(code, 1)
                 self.assertIn('expected a project', err)
                 run.assert_not_called()
-                self.replace('PROJECTS.md', other + '[SoundMap]', '- [SoundMap]')
 
     def test_unavailable_github_stops_without_reporting_link_drift(self):
         for reason in [FileNotFoundError(), subprocess.CalledProcessError(1, 'gh'),
