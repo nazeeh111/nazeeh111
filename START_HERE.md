@@ -4,12 +4,30 @@ A result is more useful when you can inspect how it was produced. These routes c
 
 | If you want to inspect… | Start here |
 | --- | --- |
+| A read that leaves an interrupted write intact | [DurableStore](#journal-recovery-durablestore) |
+| Filling a shift without displacing a volunteer | [Muster](#volunteer-scheduling-muster) |
 | A geometry failure reduced to a small witness | [Solidrift](#geometry-and-debugging-solidrift) |
 | Native code, memory and continued execution | [Capsulith](#native-code-and-state-capsulith) or [Rewynth](#stateful-code-rewynth) |
 | A migration that silently breaks search | [Keepstep](#sqlite-migrations-keepstep) (SchemaRehearsal repository) |
 | Reconstruction from published measurements | [EchoSight](#imaging-research-echosight) |
 | Browser target resolution and its boundaries | [ReplaySmith](#browser-automation-replaysmith) |
 | Exact bounds for an ideal circuit | [LadderProof](#exact-computation-ladderproof) |
+
+## Journal recovery: DurableStore
+
+An interrupted write can leave a partial record at the end of a journal. Inspect one key with `peek` to see the last complete value and how many trailing bytes are incomplete. Then open the same log normally to observe recovery.
+
+[Read the example](https://github.com/nazeeh111/DurableStore/blob/95deac230507ee42ec1313d391c3d4fe8706104b/README.md) · [Selective replay](https://github.com/nazeeh111/DurableStore/blob/95deac230507ee42ec1313d391c3d4fe8706104b/src/lib.rs) · [Repeat the measurements](https://github.com/nazeeh111/DurableStore/blob/95deac230507ee42ec1313d391c3d4fe8706104b/scripts/replay_probe.py)
+
+The reader validates the entire log. It saves memory by retaining only the requested value. Process interruption tests leave physical power-loss behavior unmeasured.
+
+## Volunteer scheduling: Muster
+
+The pantry schedule has four of five shifts covered. Choose **Compare 3 options**, then **Cy · add Saturday · morning**. The preview fills all five shifts with no changes to existing reference assignments. Close the preview to keep the worksheet as it was.
+
+[Try the pantry example](https://nazeeh111.github.io/Muster/) · [See how changes are identified](https://github.com/nazeeh111/Muster/blob/110fb73a5d919e04ae2c2f855c2e55adb6712fcb/src/flow.js) · [Run the comparison](https://github.com/nazeeh111/Muster/blob/110fb73a5d919e04ae2c2f855c2e55adb6712fcb/tests/compare-benchmark.mjs)
+
+The comparison considers one availability or capacity change in a named block. Confirm the change with the volunteer before saving. The app never contacts them.
 
 ## Geometry and debugging: Solidrift
 
@@ -61,10 +79,14 @@ Record a browser workflow, inspect how targets are resolved, and check its outco
 
 ## Exact computation: LadderProof
 
-Find whether resistor variation can produce a decreasing step in an ideal digital-to-analog converter, then independently recompute the exported result.
+The six-bit example has twelve resistors. Search the catalog to find which four need the tighter tolerance. The minimum-cost choice changes the worst step from −35.144 mV to +1.923 mV at a 1 V reference.
 
-[Workbench screenshot](https://github.com/nazeeh111/LadderProof/blob/89d7b9c082a4fdd9195d0e60503ff3f40c4dfded/docs/workbench.jpg) · [Independent verifier](https://github.com/nazeeh111/LadderProof/blob/89d7b9c082a4fdd9195d0e60503ff3f40c4dfded/src/ladderproof/verifier.py) · [Model and assumptions](https://github.com/nazeeh111/LadderProof/blob/89d7b9c082a4fdd9195d0e60503ff3f40c4dfded/docs/model.md)
+[Run the search](https://github.com/nazeeh111/LadderProof/blob/4aa022d16fed4df1fd245b6823ad58de5b9ae20f/README.md#run-the-six-bit-search) · [Check the earlier choices](https://github.com/nazeeh111/LadderProof/blob/4aa022d16fed4df1fd245b6823ad58de5b9ae20f/tests/test_exact_search.py)
+
+The independent verifier checks the selected circuit. Reproducing the minimum cost also requires checking the earlier choices.
+
+[Workbench screenshot](https://github.com/nazeeh111/LadderProof/blob/89d7b9c082a4fdd9195d0e60503ff3f40c4dfded/docs/workbench.jpg) · [Independent verifier](https://github.com/nazeeh111/LadderProof/blob/4aa022d16fed4df1fd245b6823ad58de5b9ae20f/src/ladderproof/verifier.py) · [Model and assumptions](https://github.com/nazeeh111/LadderProof/blob/4aa022d16fed4df1fd245b6823ad58de5b9ae20f/docs/model.md)
 
 **Limit:** The certificate describes a bounded ideal circuit model and independent resistor intervals, not measured hardware behavior.
 
-[All projects](https://nazeeh111.github.io/) · [GitHub profile](https://github.com/nazeeh111)
+[All projects](PROJECTS.md) · [Research papers](https://nazeeh111.github.io/research/) · [GitHub profile](https://github.com/nazeeh111)

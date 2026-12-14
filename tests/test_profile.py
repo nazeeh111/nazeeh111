@@ -21,7 +21,7 @@ class ProfileTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory(prefix='profile-integrity-')
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        for name in ('README.md', 'START_HERE.md', 'profile-assets.json'):
+        for name in ('README.md', 'START_HERE.md', 'PROJECTS.md', 'profile-assets.json'):
             shutil.copyfile(ROOT / name, self.root / name)
         shutil.copytree(ROOT / 'assets', self.root / 'assets')
 
@@ -33,6 +33,18 @@ class ProfileTests(unittest.TestCase):
 
     def refused(self, text):
         self.assertTrue(any(text in error for error in checker.check(self.root)))
+
+    def test_directory_rejects_duplicate_targets_even_with_different_labels(self):
+        self.replace('PROJECTS.md', '/ChirpMotion#', '/SoundMap#')
+        self.refused('duplicate project')
+
+    def test_directory_requires_reachable_sections(self):
+        self.replace('PROJECTS.md', '#geometry-and-making', '#missing')
+        self.refused('directory navigation')
+
+    def test_directory_checks_project_origin(self):
+        self.replace('PROJECTS.md', '/nazeeh111/Muster#', '/another/Muster#')
+        self.refused('expected a project')
 
     def test_real_profile_from_another_working_directory_no_writes(self):
         def hashes():
