@@ -32,7 +32,7 @@ class References(HTMLParser):
             target = attrs.get('href') or ''
             if target.startswith('#') and attrs.get('id') in (target[1:], 'user-content-' + target[1:]):
                 self.headings.add(target[1:])
-        if tag == 'img' and not attrs.get('alt', '').strip():
+        if tag == 'img' and not (attrs.get('alt') or '').strip():
             self.errors.append('HTML image needs nonempty alt text')
         for key in ('href', 'src'):
             if attrs.get(key):
@@ -164,13 +164,14 @@ def check_directory(text):
         raise ValueError('directory headings must be distinct')
     destinations = {}
     for line in text.splitlines():
-        if not line.startswith('- '):
+        # Refuse alternate list syntax instead of silently dropping a project.
+        if not re.match(r'\s*(?:[-*+]|\d+[.)])\s', line) and 'github.com/nazeeh111/' not in line:
             continue
         match = re.fullmatch(
             r'- \[[^]]+\]\(https://github\.com/nazeeh111/([A-Za-z0-9_.-]+)'
             r'#([A-Za-z0-9_-]+)\) — .+', line)
         if not match or match[1] in ('.', '..'):
-            raise ValueError('expected a project, example link and task on each directory row')
+            raise ValueError('expected a project row starting with "- " and including its example link and task')
         repo = match[1].lower()
         if repo in destinations:
             raise ValueError('duplicate project destination: ' + repo)

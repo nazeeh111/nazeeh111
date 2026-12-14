@@ -76,7 +76,19 @@ class ProfileTests(unittest.TestCase):
         code, _, err, _ = read(anchor.format('new', 'new') + f'<a href="#{slug}">Old link</a>')
         self.assertEqual(code, 1)
         self.assertIn(f'{repo}#{slug}', err)
+        self.assertEqual(read('<img alt src="figure.png">' + anchor.format(slug, slug))[0], 0)
+        self.assertEqual(read('<img alt src="figure.png">')[0], 2)
         self.assertEqual(read('<p>No permalinks</p>')[0], 2)
+
+    def test_list_edits_cannot_hide_destinations(self):
+        for other in (' - ', '* ', '+ ', '1. ', '2) ', '-\t', ''):
+            with self.subTest(marker=other):
+                self.replace('PROJECTS.md', '- [SoundMap]', other + '[SoundMap]')
+                code, _, err, run = self.heading_check([], '--headings')
+                self.assertEqual(code, 1)
+                self.assertIn('expected a project', err)
+                run.assert_not_called()
+                self.replace('PROJECTS.md', other + '[SoundMap]', '- [SoundMap]')
 
     def test_unavailable_github_stops_without_reporting_link_drift(self):
         for reason in [FileNotFoundError(), subprocess.CalledProcessError(1, 'gh'),

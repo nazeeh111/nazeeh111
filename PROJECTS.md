@@ -93,7 +93,7 @@ Choose a task to open the relevant example or instructions in its repository. Fo
 ## Code and tools
 
 - [MorphProof](https://github.com/nazeeh111/MorphProof#replay-a-repair) — Replay a proposed numerical repair against all 398 saved comparisons.
-- [Faultsplice](https://github.com/nazeeh111/Aetiory#carry-a-readable-investigation) — Inspect two recorded changes to a Python return value and see which one preserved all nine records.
+- [Faultsplice](https://github.com/nazeeh111/Aetiory#faultsplice) — Inspect two recorded changes to a Python return value and see which one preserved all nine records.
 - [Forkwake](https://github.com/nazeeh111/Forkwake#run-it) — Reopen a JavaScript or WebAssembly decision and follow a different outcome.
 - [Capsulith](https://github.com/nazeeh111/Capsulith#capsulith) — Compare the returned artwork with the original PNG, pixel by pixel.
 - [Rewynth](https://github.com/nazeeh111/Rewynth#compare-a-stateful-edit) — Compare two modeled calls where matching return values conceal different memory states.
