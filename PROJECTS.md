@@ -2,7 +2,7 @@
 
 Choose a task to open the relevant example or instructions in its repository. For a closer look, follow the [engineering tour](START_HERE.md) or [find a paper and its evidence](https://nazeeh111.github.io/research/).
 
-**Try it in your browser** · [Repair a pantry schedule](https://nazeeh111.github.io/Muster/) · [Inspect a recorded mesh failure](https://nazeeh111.github.io/Solidrift/) · [Explore an ultrasound reconstruction](https://nazeeh111.github.io/EchoSight/)
+**Try it in your browser** · [Repair a pantry schedule](https://nazeeh111.github.io/Muster/) · [Inspect a recorded mesh failure](https://nazeeh111.github.io/Solidrift/) · [Explore an ultrasound reconstruction](https://nazeeh111.github.io/EchoSight/) · [Model a part](https://nazeeh111.github.io/SolidFrame/)
 
 [Signals and measurements](#signals-and-measurements) · [Circuits and devices](#circuits-and-devices) · [Geometry and making](#geometry-and-making)
 
@@ -14,8 +14,8 @@ Choose a task to open the relevant example or instructions in its repository. Fo
 
 ## Signals and measurements
 
-- [SoundMap](https://github.com/nazeeh111/SoundMap#try-the-offline-coordinate-check) — Locate a tone on a microphone-array grid and inspect the coordinate check.
-- [ChirpMotion](https://github.com/nazeeh111/ChirpMotion#native-analysis-no-matlab-required) — Find the beat in a recorded sweep with the native C engine.
+- [SoundMap](https://github.com/nazeeh111/SoundMap#first-map-without-devices) — Compare two synthetic tones on a microphone-array grid and inspect shared frequency bins.
+- [ChirpMotion](https://github.com/nazeeh111/ChirpMotion#native-analysis-no-matlab-required) — Find the beat in a recorded sweep and see why the C engine withheld an estimate.
 - [EchoSight](https://github.com/nazeeh111/EchoSight#choose-a-route) — Explore a reconstruction from published ultrasound measurements.
 - [VibeScope](https://github.com/nazeeh111/VibeScope#one-recording-two-display-gains) — Compare original and amplified motion against a stationary video reference.
 - [InstrumentZero](https://github.com/nazeeh111/InstrumentZero#from-an-ordinary-question-to-a-measurement) — Estimate a simulated vibration’s frequency and decay from its ringdown.
@@ -82,7 +82,7 @@ Choose a task to open the relevant example or instructions in its repository. Fo
 ## Data and storage
 
 - [DurableStore](https://github.com/nazeeh111/DurableStore#three-changes-one-durable-transition) — Follow a conditional batch through replay and compaction in a local Rust byte store.
-- [Keepstep](https://github.com/nazeeh111/SchemaRehearsal#try-it-without-installing) — Compare an SQLite workload before and after a migration that silently breaks search.
+- [Keepstep](https://github.com/nazeeh111/SchemaRehearsal#try-it-without-installing) — Compare a SQLite workload before and after a migration that silently breaks search.
 - [Replica](https://github.com/nazeeh111/Replica#try-the-repair) — Exercise a Valkey Streams retry offline and inspect the evidence behind the result.
 - [AHEADDB Live](https://github.com/nazeeh111/AHEADDB#one-source-boundary-visible-recovery) — Trace the difference between a committed PostgreSQL record and a refreshed prediction.
 - [LiveIndex](https://github.com/nazeeh111/LiveIndex#try-the-sample) — Search a changing local collection and open the exact source revision.
